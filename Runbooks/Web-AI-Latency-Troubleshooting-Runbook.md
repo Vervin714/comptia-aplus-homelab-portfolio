@@ -1,14 +1,14 @@
-# ??? CompTIA A+ Troubleshooting Runbook: Slow Web & AI Assistant Latency
+ï»¿# ??? CompTIA A+ Troubleshooting Runbook: Slow Web & AI Assistant Latency
 
 > **Scope & Purpose:** Standard Operating Procedure (SOP) based on the **CompTIA A+ (220-1201 / 220-1202) 6-Step Troubleshooting Methodology** for diagnosing slow web applications, lagging AI assistant sessions, UI rendering glitches, and stalled OS (Operating System) updates across Windows and iPadOS/iOS endpoints.
 
 ---
 
 ### ?? 4-Color Study & Triage Key
-* ?? **Red** — Safety Warnings & Exam Traps
-* ?? **Yellow** — Must-Memorize Numbers, Formulas & Acronyms
-* ?? **Blue** — Classic Troubleshooting Symptoms & Fixes
-* ?? **Green** — Pro Tips & Best Practices
+* ?? **Red** â€” Safety Warnings & Exam Traps
+* ?? **Yellow** â€” Must-Memorize Numbers, Formulas & Acronyms
+* ?? **Blue** â€” Classic Troubleshooting Symptoms & Fixes
+* ?? **Green** â€” Pro Tips & Best Practices
 
 ---
 
@@ -17,9 +17,9 @@
   * **Windows Terminal / Command Prompt (`cmd`):** Fast CLI (Command-Line Interface) network and OS diagnostics.
   * **Task Manager (`Ctrl + Shift + Esc`):** Real-time CPU (Central Processing Unit), RAM (Random Access Memory), Disk, and Network bottleneck checks.
 * **Browser Diagnostic Bookmarks (`IT Diagnostics` Folder):**
-  * `https://fast.com` — Instant ISP (Internet Service Provider) download/upload throughput and loaded/unloaded latency test.
-  * `https://speedtest.net` — Detailed ping, jitter, download, and upload baseline testing.
-  * `https://icloud.com` & `https://icloud.com` — Browser-based Apple ecosystem access without desktop background app overhead.
+  * `https://fast.com` â€” Instant ISP (Internet Service Provider) download/upload throughput and loaded/unloaded latency test.
+  * `https://speedtest.net` â€” Detailed ping, jitter, download, and upload baseline testing.
+  * `https://icloud.com` & `https://icloud.com` â€” Browser-based Apple ecosystem access without desktop background app overhead.
 
 ---
 
@@ -30,7 +30,7 @@
 * ?? **Establish Scope (Single App vs. Single Device vs. Network-Wide):**
   * Test at least two unrelated websites (e.g., `github.com` and `icloud.com`) alongside the slow web/AI application.
   * Check whether the slowdown affects **one browser tab**, **one device**, or **all wireless devices** simultaneously.
-  * Note browser/UI symptoms: incomplete AI code blocks, missing copy buttons, sticky text input boxes across chat switches, or non-working collapsible headings indicate **browser DOM (Document Object Model) cache bloat**, **excessive open tabs**, or an **outdated OS/WebKit rendering engine**—not Wi-Fi failure.
+  * Note browser/UI symptoms: incomplete AI code blocks, missing copy buttons, sticky text input boxes across chat switches, or non-working collapsible headings indicate **browser DOM (Document Object Model) cache bloat**, **excessive open tabs**, or an **outdated OS/WebKit rendering engine**â€”not Wi-Fi failure.
 * **Check Recent Changes (Windows 10/11):**
   * Run `winver` (`Win + R` ? `winver`) or `systeminfo | findstr /B /C:"OS Name" /C:"OS Version"` to verify exact OS edition and build number *(Note: Windows 11 reports internal kernel version `10.0.xxxxx`)*.
   * Press `Win + R` ? type `perfmon /rel` ? press **Enter** to open **Reliability Monitor** and inspect recent app crashes, driver installs, or failed Windows updates.
@@ -79,7 +79,7 @@
   * **Windows Host:** Confirm idle CPU `<10%` in Task Manager, run `ping -n 4 8.8.8.8` + `fast.com`, and verify web/AI UI renders complete code blocks with working copy buttons.
   * **iPad / iPhone:** Verify updated iPadOS/iOS version under **Settings ? General ? About**, confirm Apple Notes collapsible heading chevrons (`v` / `>`) function properly, and test Safari speed (`fast.com`).
 * ?? **Preventive Measures:**
-  * **Configure Windows Active Hours:** Go to **Settings (`Win + I`) ? Windows Update ? Advanced options ? Active hours** ? set **Manual (8:00 AM – 11:00 PM)** so background updates never throttle daytime labs.
+  * **Configure Windows Active Hours:** Go to **Settings (`Win + I`) ? Windows Update ? Advanced options ? Active hours** ? set **Manual (8:00 AM â€“ 11:00 PM)** so background updates never throttle daytime labs.
   * **Cap Delivery Optimization Bandwidth:** Under **Windows Update ? Advanced options ? Delivery Optimization ? Advanced options**, limit background download bandwidth during active hours.
   * **Weekly Apple Maintenance:** Check iPadOS/iOS updates every Sunday during your weekly GitHub portfolio backup so mobile WebKit/Notes engines never fall multiple versions behind.
 
@@ -97,4 +97,5 @@
 > systeminfo | findstr /B /C:"OS Name" /C:"OS Version" && ping -n 4 8.8.8.8 && ping -n 4 google.com
 > ```
 > Practice reading the output in one glance: **OS Build ? 0% Packet Loss ? Round-Trip Time (`ms`)**.
+
 
