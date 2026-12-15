@@ -1,0 +1,7 @@
+﻿
+Name     InterfaceDescription                  LinkSpeed 
+----     --------------------                  --------- 
+Wi-Fi    Intel(R) Wi-Fi 6E AX211 160MHz        866.7 Mbps
+Ethernet VirtualBox Host-Only Ethernet Adapter 1 Gbps    
+
+

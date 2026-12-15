@@ -1,0 +1,7 @@
+﻿
+InterfaceAlias IPAddress    PrefixLength
+-------------- ---------    ------------
+Wi-Fi          10.0.0.135             24
+Ethernet       192.168.56.1           24
+
+
