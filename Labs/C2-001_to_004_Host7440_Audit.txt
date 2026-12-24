@@ -1,0 +1,124 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261224132924
+Username: DESKTOP-8GOJ7EP\Vaughn
+RunAs User: DESKTOP-8GOJ7EP\Vaughn
+Configuration Name: 
+Machine: DESKTOP-8GOJ7EP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 25560
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\APlus-Portfolio\Labs\C2-001_to_004_Host7440_Audit.txt
+
+
+PS C:\APlus-Portfolio> Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, OSArchitecture, BuildNumber | Format-Table -AutoSize
+
+Caption                  Version    OSArchitecture BuildNumber
+-------                  -------    -------------- -----------
+Microsoft Windows 11 Pro 10.0.26300 64-bit         26300
+
+
+
+PS C:\APlus-Portfolio> Get-Disk | Select-Object Number, FriendlyName, PartitionStyle, @{Name= 'SizeGB'; Expression={[math]::Round($_.Size/1GB,2)}} | Format-Table -AutoSize
+
+Number FriendlyName       PartitionStyle SizeGB
+------ ------------       -------------- ------
+     0 Corsair MP600 MINI GPT            931.51
+
+
+
+
+PS C:\APlus-Portfolio> Get-Volume | Select-Object DriveLetter, FileSystemLabel,FileSystem, DriveType, @{Name='SizeGB' ;Expression={[math]::Round($_.Size/1GB,2)}} | Format-Table -AutoSize
+
+DriveLetter FileSystemLabel FileSystem DriveType SizeGB
+----------- --------------- ---------- --------- ------
+                            NTFS       Fixed       1.16
+                            FAT32      Fixed       0.48
+C           Windows         NTFS       Fixed     929.15
+            Windows         NTFS       Fixed       0.59
+
+
+PS C:\APlus-Portfolio> Confirm-SecureBootUEFI
+True
+
+PS C:\APlus-Portfolio> Get-Tpm | Select-Object TpmPresent, TpmReady, TpmEnabled, TpmActivated | Format-Table -AutoSize
+
+TpmPresent TpmReady TpmEnabled TpmActivated
+---------- -------- ---------- ------------
+      True     True       True         True
+
+
+PS C:\APlus-Portfolio> Get-CimInstance Win32_ComputerSystem | Select-Object Name, Manufacturer, Model, @{Name= 'Ram_GB' ;Expression={[math]::Round($_.TotalPhysicalMemory/1GB,2)}} | Format-Table -AutoSize
+
+Name            Manufacturer Model         Ram_GB
+----            ------------ -----         ------
+DESKTOP-8GOJ7EP Dell Inc.    Latitude 7440  31.38
+
+
+
+
+PS C:\APlus-Portfolio> Get-CimInstance Win32_ComputerSystem | Select-Object Name, PartOfDomain, Domain, Workgroup | Format-Table -AutoSize
+
+Name            PartOfDomain Domain    Workgroup
+----            ------------ ------    ---------
+DESKTOP-8GOJ7EP        False WORKGROUP WORKGROUP
+
+
+PS C:\APlus-Portfolio> Get-NetTCPConnection -LocalPort 3389 -ErrorAction SilentlyContinue | Select-Object LocalAdress, LocalPort, State, OwningProcess | Format-Table -AutoSize
+
+
+PS C:\APlus-Portfolio> Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 10 Name, Id, @{Name='Ram_MB' ;Expression={[math]::Round($_.WorkingSet64/1MB,1)}}, CPU | Format-Table -AutoSize
+
+Name                        Id Ram_MB         CPU
+----                        -- ------         ---
+Memory Compression        4360   3365 3096.953125
+msedge                   19032   1143 9121.890625
+PhoneExperienceHost      23644    575 2263.484375
+msedge                   14664  548.4  813.828125
+msedge                   47408  520.7   644.34375
+msedge                   20260  508.1 1902.265625
+msedge                   18992  400.6  683.578125
+msedge                   29516  390.4   758.09375
+msedge                   45632  358.1  137.140625
+Creative Cloud UI Helper 36676  341.6    16350.75
+
+
+PS C:\APlus-Portfolio> Get-Service | Where-Object {$_.Name -in 'Spooler', 'TermService', 'EventLog', 'wuauserv'} | Select-Object Name, DisplayName, Status, StartType | Format-Table -AutoSize
+
+Name        DisplayName              Status StartType
+----        -----------              ------ ---------
+EventLog    Windows Event Log       Running Automatic
+Spooler     Print Spooler           Running Automatic
+TermService Remote Desktop Services Stopped    Manual
+wuauserv    Windows Update          Stopped    Manual
+
+
+PS C:\APlus-Portfolio> Get-WinEvent -LogName System -MaxEvents 10 | Select-Object TimeCreated, Id, LevelDisplayName, ProviderName | Format-Table -AutoSize
+
+TimeCreated              Id LevelDisplayName ProviderName
+-----------              -- ---------------- ------------
+12/24/2026 2:35:03 PM     1 Information      Microsoft-Windows-Configuration-Change-Monitor
+12/24/2026 2:35:03 PM     1 Information      Microsoft-Windows-Configuration-Change-Monitor
+12/24/2026 2:20:01 PM     1 Information      Microsoft-Windows-Configuration-Change-Monitor
+12/24/2026 2:20:01 PM     1 Information      Microsoft-Windows-Configuration-Change-Monitor
+12/24/2026 2:05:02 PM     1 Information      Microsoft-Windows-Configuration-Change-Monitor
+12/24/2026 2:05:02 PM     1 Information      Microsoft-Windows-Configuration-Change-Monitor
+12/24/2026 2:00:27 PM   566 Information      Microsoft-Windows-Kernel-Power
+12/24/2026 2:00:27 PM   507 Information      Microsoft-Windows-Kernel-Power
+12/24/2026 1:55:39 PM 10111 Critical         Microsoft-Windows-DriverFrameworks-UserMode
+12/24/2026 1:55:39 PM 10111 Critical         Microsoft-Windows-DriverFrameworks-UserMode
+
+
+PS C:\APlus-Portfolio> Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261224145430
+**********************
