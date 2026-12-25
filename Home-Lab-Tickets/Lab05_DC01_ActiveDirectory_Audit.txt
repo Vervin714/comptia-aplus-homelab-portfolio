@@ -1,0 +1,99 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261224184212
+Username: HOMELAB\Administrator
+RunAs User: HOMELAB\Administrator
+Configuration Name: 
+Machine: DC01 (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 8008
+PSVersion: 5.1.20348.6016
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.6016
+BuildVersion: 10.0.20348.6016
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\LabLogs\Lab05_DC01_ActiveDirectory_Audit.txt
+
+
+PS C:\Users\Administrator> Get-Service NTDS, DNS, Netlogon,ADWS| Select-Object Name, DisplayName, Status, StartType | Format-Table -AutoSize
+
+Name     DisplayName                       Status StartType
+----     -----------                       ------ ---------
+ADWS     Active Directory Web Services    Running Automatic
+DNS      DNS Server                       Running Automatic
+Netlogon Netlogon                         Running Automatic
+NTDS     Active Directory Domain Services Running Automatic
+
+
+PS C:\Users\Administrator> Get-ADDomain | Select-Object Name, DNSRoot, PDCEmulator | Format-Table -AutoSize
+
+Name    DNSRoot       PDCEmulator
+----    -------       -----------
+homelab homelab.local DC01.homelab.local
+
+
+PS C:\Users\Administrator> New-ADOrganizationalUnit -Name "HelpDesk-Lab" -Path (Get-ADDomain).DistinguishedName -ProtectedFromAccidentalDeletion $false
+PS C:\Users\Administrator> 
+New-ADGroup -Name "SG_RemoteSupport_Lab" -GroupScope Global -GroupCategory Security -Path "OU=HelpDesk-Lab,$((Get-ADDomain).DistinguishedName)"
+PS C:\Users\Administrator> 
+New-ADUser -Name "Jordan Reed" -GivenName "Jordan" -Surname "Reed" -SamAccountName "jreed" -UserPrincipalName "jreed@$((Get-ADDomain).DNSRoot)" -Path "OU=HelpDesk-Lab,$((Get-ADDomain).DistinguishedName)" -AccountPassword (ConvertTo-SecureString "LabPass2026!" -AsPlainText -Force) -Enabled $true -ChangePasswordAtLogon $true
+PS C:\Users\Administrator> 
+Add-ADGroupMember -Identity "SG_RemoteSupport_Lab" -Members "jreed"
+PS C:\Users\Administrator> 
+Get-ADPrincipalGroupMembership -Identity "jreed" | Select-Object Name, GroupCategory, GroupScope | Format-Table -AutoSize
+
+Name                 GroupCategory GroupScope
+----                 ------------- ----------
+Domain Users              Security     Global
+SG_RemoteSupport_Lab      Security     Global
+
+
+PS C:\Users\Administrator> Set-ADAccountPassword -Identity "jreed" -Reset -NewPassword (ConvertTo-SecureString "TempReset2026!" -AsPlainText -Force) ; Set-ADUser -Identity "jreed" -ChangePasswordAtLogon $true
+PS C:\Users\Administrator> Get-ADDefaultDomainPasswordPolicy | Select-Object LockoutThreshold, LockoutDuration, LockoutObservationWindow, MinPasswordLength | Format-Table -AutoSize
+
+LockoutThreshold LockoutDuration LockoutObservationWindow MinPasswordLength
+---------------- --------------- ------------------------ -----------------
+               0 00:10:00        00:10:00                                 7
+
+
+PS C:\Users\Administrator> 
+Search-ADAccount -LockedOut | Select-Object Name, SamAccountName, LockedOut, LastLogonDate | Format-Table -AutoSize
+PS C:\Users\Administrator> Get-ADUser -Identity "jreed" -Properties Enabled, LockedOut, PasswordExpired, BadPwdCount, LastBadPasswordAttempt | Select-Object SamAccountName, Enabled, LockedOut, PasswordExpired, BadPwdCount, LastBadPasswordAttempt | Format-Table -AutoSize
+
+SamAccountName Enabled LockedOut PasswordExpired BadPwdCount LastBadPasswordAttempt
+-------------- ------- --------- --------------- ----------- ----------------------
+jreed             True     False            True           0
+
+
+PS C:\Users\Administrator> 
+Unlock-ADAccount -Identity "jreed"
+PS C:\Users\Administrator> Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4740} -MaxEvents 5 -ErrorAction SilentlyContinue | Select-Object TimeCreated, Id, Message | Format-List
+PS C:\Users\Administrator> Disable-ADAccount -Identity "jreed"
+PS C:\Users\Administrator> Set-ADUser -Identity "jreed" -Description "Offboarded 12/24/2026 - Lab Ticket AD-04" ; Get-ADUser -Identity "jreed" -Properties Description |Select-Object Name, SamAccountName, Enabled, Description | Format-Table -AutoSize
+
+Name        SamAccountName Enabled Description
+----        -------------- ------- -----------
+Jordan Reed jreed            False Offboarded 12/24/2026 - Lab Ticket AD-04
+
+
+PS C:\Users\Administrator> 
+
+Get-DnsServerResourceRecord -ZoneName (Get-ADDomain).DNSRoot -RRType A | Select-Object HostName, RecordType, @{Name='IP';Expression={$_.RecordData.IPv4Address}} | Format-Table -AutoSize
+
+HostName       RecordType IP
+--------       ---------- --
+@              A          192.168.0.233
+dc01           A          192.168.0.233
+DomainDnsZones A          192.168.0.233
+ForestDnsZones A          192.168.0.233
+
+
+PS C:\Users\Administrator> Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261224201631
+**********************
