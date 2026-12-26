@@ -530,3 +530,21 @@ Get-AuthenticodeSignature "C:\Windows\System32\notepad.exe" | Select-Object Path
 Get-Process | Where-Object {$_.Name -match "OneDrive|GoogleDrive|Dropbox|Teams"} | Select-Object Name, Id, @{Name='RAM_MB';Expression={[math]::Round($_.WorkingSet64/1MB,1)}} | Format-Table -AutoSize
 Set-Location "C:\APlus-Portfolio" ; git remote -v ; git status -s
 ```
+
+---
+## Appendix: Linux CLI <-> PowerShell Rosetta Stone
+| Task | Linux (Ubuntu CLI) | Windows PowerShell |
+| :--- | :--- | :--- |
+| List files (hidden) | `ls -la` | `Get-ChildItem -Force` |
+| Current folder | `pwd` | `Get-Location` |
+| Search text | `grep -i 'err' file` | `Select-String 'err' file` |
+| Processes | `ps aux` | `Get-Process` |
+| Kill PID | `kill -9 <PID>` | `Stop-Process -Id <PID> -Force` |
+| Restart service | `sudo systemctl restart ssh` | `Restart-Service Spooler` |
+| IP / interfaces | `ip a` | `Get-NetIPAddress` |
+| DNS test | `dig google.com` | `Resolve-DnsName google.com` |
+| Ports | `ss -tulnp` | `Test-NetConnection` |
+| Permissions | `chmod 755 file` | `icacls` |
+| Disk space | `df -h` | `Get-PSDrive` |
+| Updates | `sudo apt update && sudo apt upgrade` | `winget upgrade --all` |
+| Help | `man <cmd>` | `Get-Help <cmd> -Examples` |
