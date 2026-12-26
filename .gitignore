@@ -2,3 +2,7 @@
 ~$*
 
 ~$*
+
+# Local-only Word/Pandoc exports
+Word-Exports/
+*.docx
